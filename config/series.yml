@@ -5,6 +5,8 @@
 #   feeds:   calendar (iCalendar) feeds the series publishes for subscribers
 #              style: researchseminars (researchseminars.org exports) or plain (SUMMARY is the title)
 #              timezone: for feeds whose times carry no zone
+#              match: a pattern a talk's title or description must contain (for a campus-wide calendar)
+#              max_hours: skip events longer than this (default 12: courses and institutes are not talks)
 #   youtube: {playlist: ID} or {channel: ID}, optional match: a pattern a video title must contain
 #   status:  a note for maintainers, e.g. "asked for a feed on 2026-12-08"
 # A series with no feed or YouTube is still listed, with a link, and its talks come from talks/*.yml.
@@ -79,3 +81,131 @@ series:
     registration: open
     about: Speaker series archive with slides and handouts, kept in UNL's Digital Commons.
     status: Archive only. Its records could also be linked from the STEMEd+ Library.
+
+  # ---------- University teaching centers and STEM education centers ----------
+  - id: umich-crlt
+    name: CRLT Workshops and Seminars
+    host: Center for Research on Learning and Teaching, University of Michigan
+    url: https://crlt.umich.edu/
+    kind: workshop
+    registration: required
+    about: Workshops and talks on evidence-based teaching from the first teaching center in the US (founded 1962).
+    feeds:
+      - {url: "https://events.umich.edu/group/1006/ical", style: plain, timezone: America/Detroit}
+
+  - id: illinois-citl
+    name: The Art of Teaching Lunchtime Seminar Series
+    host: Center for Innovation in Teaching & Learning (CITL), University of Illinois Urbana-Champaign
+    url: https://citl.illinois.edu/calendars/citl-calendar
+    kind: seminar
+    registration: required
+    about: Faculty from across the disciplines share strategies on the art and science of teaching and learning.
+    feeds:
+      - {url: "https://calendars.illinois.edu/ical/5064.ics", style: plain, timezone: America/Chicago, match: "Art of Teaching|Lunchtime Seminar"}
+    status: Feed address not yet confirmed; check that talks appear after the next build.
+
+  - id: usm-stemed-speakers
+    name: STEMEd Speaker Series
+    host: Center for STEM Education, University of Southern Mississippi
+    url: https://calendar.usm.edu/search?what=events
+    kind: seminar
+    registration: open
+    about: Invited scholars share research on STEM education, organized as part of a seminar class.
+    feeds:
+      - {url: "https://calendar.usm.edu/search/events.ics?search=STEMEd%20Speaker%20Series", style: plain, timezone: America/Chicago, match: "STEMEd Speaker"}
+    status: Feed address not yet confirmed; check that talks appear after the next build.
+
+  - id: cambridge-sterg
+    name: Science & Technology Education Research Group (S&TERG) seminars
+    host: Faculty of Education, University of Cambridge
+    url: https://talks.cam.ac.uk/show/archive/62093
+    kind: seminar
+    registration: varies
+    disciplines: [Science Education]
+    about: Seminars on science, technology, and mathematics education research.
+    feeds:
+      - {url: "https://talks.cam.ac.uk/show/ics/62093", style: plain, timezone: Europe/London}
+
+  - id: msu-create
+    name: CREATE for STEM Seminar Series
+    host: CREATE for STEM Institute, Michigan State University
+    url: https://create4stem.msu.edu/events
+    kind: seminar
+    registration: varies
+    about: STEM education research talks, CREATE Community Talks, and Demystifying AI in STEM Education.
+    status: No feed (mailing list only). CREATE invites requests to share events; ask for a feed or permission to add talks.
+
+  - id: cu-boulder-dber
+    name: DBER Seminars
+    host: Center for STEM Learning, University of Colorado Boulder
+    url: https://www.colorado.edu/csl/happenings/dber-seminars
+    kind: seminar
+    registration: open
+    about: Discipline-based STEM education research seminar series.
+    status: No feed (listserv only). Ask the Center for STEM Learning.
+
+  - id: purdue-ene
+    name: ENE Research Seminars
+    host: School of Engineering Education, Purdue University
+    url: https://engineering.purdue.edu/ENE/research/research-seminars
+    kind: seminar
+    registration: open
+    disciplines: [Engineering]
+    about: Weekly engineering education research seminars, most Thursdays in fall and spring.
+    status: No feed. Ask the School of Engineering Education.
+
+  - id: osu-eeic
+    name: Engineering Education Research Seminars
+    host: Department of Engineering Education, The Ohio State University
+    url: https://eeic.osu.edu/eeic-seminars
+    kind: seminar
+    registration: varies
+    disciplines: [Engineering]
+    about: Engineering education research seminars; recordings available on request.
+    status: No feed. Ask the department.
+
+  - id: unl-dber-e
+    name: Engineering Education Research Seminar Series
+    host: DBER in Engineering, University of Nebraska-Lincoln
+    url: https://dber-engr.unl.edu/about/seminar
+    kind: seminar
+    registration: varies
+    disciplines: [Engineering]
+    about: Engineering education research seminars, in partnership with UNL's DBER STEM Education Seminar Series.
+    status: No feed. Ask the DBER-E group.
+
+  - id: yale-steminar
+    name: Poorvu Center STEMinar Series
+    host: Poorvu Center for Teaching and Learning, Yale University
+    url: https://poorvucenter.yale.edu/STEMinar-Series
+    kind: seminar
+    registration: varies
+    about: Discussions of evidence-based teaching practices for current and future STEM teachers and science education researchers.
+    status: No feed found. Ask the Poorvu Center.
+
+  - id: vanderbilt-stemed
+    name: STEM Education Seminar Series
+    host: Department of Teaching & Learning, Vanderbilt University
+    url: https://lab.vanderbilt.edu/stemedseminar
+    kind: seminar
+    registration: varies
+    about: Conversations with scholars conducting research in STEM education.
+    status: No feed found. Ask the department.
+
+  - id: umass-stemed
+    name: STEM Education Institute Seminars
+    host: STEM Education Institute, University of Massachusetts Amherst
+    url: https://websites.umass.edu/stemed/stem-education-institute-seminars
+    kind: seminar
+    registration: varies
+    about: Seminars from UMass Amherst's STEM Education Institute.
+    status: No feed found. Ask the institute.
+
+  - id: penn-cescp
+    name: Community-Engaged STEM Research Seminar Series
+    host: University of Pennsylvania
+    url: https://www.med.upenn.edu/cescp/seminars-26-27.html
+    kind: seminar
+    registration: varies
+    about: Monthly seminars on community-engaged STEM research and education.
+    status: No feed found. Ask the organizers.

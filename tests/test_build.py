@@ -131,6 +131,13 @@ class BuildTests(unittest.TestCase):
         self.assertIn("see the talk page to join", t)
         self.assertIn("More.", t)
 
+    def test_a_campus_calendar_keeps_only_its_series(self):
+        cal = "BEGIN:VEVENT\nSUMMARY:STEMEd Speaker Series: Dr. A\nDTSTART:20270201T170000Z\nUID:1\nEND:VEVENT\n" \
+              "BEGIN:VEVENT\nSUMMARY:Football game\nDTSTART:20270202T170000Z\nUID:2\nEND:VEVENT\n"
+        opener = lambda req, timeout=None: io.BytesIO(cal.encode())
+        got = sources.from_calendar({"id": "x", "url": ""}, {"url": "https://example.edu/c.ics", "match": "STEMEd Speaker"}, opener)
+        self.assertEqual([t["title"] for t in got], ["STEMEd Speaker Series: Dr. A"])
+
     def test_names_and_links(self):
         self.assertEqual(sources.name_key("Dr. José  Pérez-López, PhD"), "jose perez lopez")
         self.assertEqual(sources.safe_link("https://us02web.zoom.us/j/1"), "")
