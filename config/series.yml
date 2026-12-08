@@ -103,7 +103,6 @@ series:
     about: Faculty from across the disciplines share strategies on the art and science of teaching and learning.
     feeds:
       - {url: "https://calendars.illinois.edu/icalOutlook/5064.ics", style: plain, timezone: America/Chicago, match: "Art of Teaching|Lunchtime Seminar"}
-    status: Feed address not yet confirmed; check that talks appear after the next build.
 
   - id: usm-stemed-speakers
     name: STEMEd Speaker Series
@@ -114,7 +113,6 @@ series:
     about: Invited scholars share research on STEM education, organized as part of a seminar class.
     feeds:
       - {url: "https://calendar.usm.edu/search/events.ics?search=STEMEd%20Speaker%20Series", style: plain, timezone: America/Chicago, match: "STEMEd Speaker"}
-    status: Feed address not yet confirmed; check that talks appear after the next build.
 
   - id: cambridge-sterg
     name: Science & Technology Education Research Group (S&TERG) seminars
