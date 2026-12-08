@@ -208,3 +208,135 @@ series:
     registration: varies
     about: Monthly seminars on community-engaged STEM research and education.
     status: No feed found. Ask the organizers.
+
+  # ---------- More universities, and regional and teaching-focused institutions ----------
+  - id: nasem-tuse
+    name: 'Transforming Undergraduate STEM Education: Virtual Meeting Series'
+    host: National Academies of Sciences, Engineering, and Medicine
+    url: https://www.nationalacademies.org/projects/CAST-SEEW-26-P-734/events/archive
+    kind: webinar
+    registration: required
+    about: Virtual meetings on putting the 2025 National Academies report's seven Principles for Teaching into practice.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: jmu-stem-ie
+    name: STEM+IE Speaker Series
+    host: College of Science and Mathematics, James Madison University
+    url: https://www.jmu.edu/csm/diversity-inclusion/stem-ie.shtml
+    kind: seminar
+    registration: open
+    about: Speakers from other institutions on inclusive STEM teaching and learning; some sessions on Zoom.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: utah-hugo-rossi
+    name: Hugo Rossi Lecture Series
+    host: Center for Science and Mathematics Education, University of Utah
+    url: https://www.csme.utah.edu/hugorossi/
+    kind: seminar
+    registration: open
+    about: Four to six speakers a year on K-16 mathematics and science education research.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: csusm-crese
+    name: CRESE Seminars
+    host: Center for Research and Engagement in STEM Education, Cal State San Marcos
+    url: https://www.csusm.edu/crese/crese_seminars/
+    kind: seminar
+    registration: varies
+    about: Discipline-based STEM education research on equity, academic success, and social mobility.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: sdsu-crmse
+    name: CRMSE Colloquia and Distinguished Lecturer Series
+    host: Center for Research in Mathematics and Science Education, San Diego State University
+    url: https://crmse.sdsu.edu/events/colloquia
+    kind: colloquium
+    registration: varies
+    disciplines:
+    - Mathematics
+    - Science Education
+    about: Colloquia and an annual distinguished lecture on mathematics and science education.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: umd-cfme
+    name: Center for Mathematics Education Colloquium Series
+    host: College of Education, University of Maryland
+    url: https://education.umd.edu/colloquium
+    kind: colloquium
+    registration: varies
+    disciplines:
+    - Mathematics
+    about: A monthly colloquium with mathematics education researchers from across the US; streamed online.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: bu-math-ed
+    name: Mathematics Education Speaker Series
+    host: Boston University
+    url: https://sites.bu.edu/matheducation/news_and_events/speaker-series/
+    kind: seminar
+    registration: varies
+    disciplines:
+    - Mathematics
+    about: Speakers on mathematics education, this year on mathematics education and policy.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: vcu-math-ed
+    name: Mathematics Education Seminar
+    host: Department of Mathematics and Applied Mathematics, Virginia Commonwealth University
+    url: https://mathstat.vcu.edu/events/mathematics-education-seminar/
+    kind: seminar
+    registration: varies
+    disciplines:
+    - Mathematics
+    about: Mathematics education seminar, often on Zoom.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: vt-enge
+    name: Engineering Education Graduate Seminar
+    host: Department of Engineering Education, Virginia Tech
+    url: https://enge.vt.edu/
+    kind: seminar
+    registration: varies
+    disciplines:
+    - Engineering
+    about: Weekly engineering education seminar with invited speakers.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: wsu-math-sci-ed
+    name: Mathematics and Science Education Seminar Series
+    host: College of Education, Washington State University
+    url: https://events.wsu.edu/
+    kind: seminar
+    registration: varies
+    disciplines:
+    - Mathematics
+    - Science Education
+    about: Seminars on math and science education for future educators and university researchers.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: uw-biology-ed
+    name: Biology Education Seminars
+    host: Department of Biology, University of Washington
+    url: https://www.biology.washington.edu/taxonomy/term/149
+    kind: seminar
+    registration: varies
+    disciplines:
+    - Biology
+    about: Biology education talks and the Biology Learning and Teaching (BLT) community.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: nau-stem-ed
+    name: STEM Education Seminars
+    host: Department of STEM Education, Northern Arizona University
+    url: https://in.nau.edu/department-stem-education/stem-seminars/
+    kind: seminar
+    registration: varies
+    about: Seminars hosted by NAU's Department of STEM Education.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: usf-steer
+    name: STEM Speaker Series
+    host: STEER, University of South Florida
+    url: https://usf.edu/arts-sciences/centers/csl/steer/events/stem-speakers.aspx
+    kind: seminar
+    registration: varies
+    about: Researchers on institutional change and evidence-based, inclusive teaching in STEM.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
+  - id: terc-math-equity
+    name: Math Equity Forum Speaker Series
+    host: TERC
+    url: https://www.terc.edu/mathequityforum/
+    kind: webinar
+    registration: required
+    disciplines:
+    - Mathematics
+    about: Educators and researchers on equity in K-5 mathematics; recordings of past sessions.
+    status: No feed found. Ask the organizers for a calendar feed or permission to add talks.
