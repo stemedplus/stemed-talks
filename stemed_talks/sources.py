@@ -91,8 +91,11 @@ def from_calendar(series: dict, feed: dict, opener: Opener = urlopen) -> List[di
             continue
         if e.get("end") and (e["end"] - e["start"]).total_seconds() > feed.get("max_hours", 12) * 3600:
             continue   # courses, institutes, and conferences that run for days are not talks
+        if feed.get("since") and e["start"].date().isoformat() < str(feed["since"]):
+            continue   # an old archive: keep only talks from this date on
         desc = e.get("description", "")
-        if feed.get("match") and not re.search(feed["match"], e.get("summary", "") + " " + desc, re.I):
+        where = e.get("summary", "") if feed.get("match_title") else e.get("summary", "") + " " + desc
+        if feed.get("match") and not re.search(feed["match"], where, re.I):
             continue   # a campus calendar: keep only this series' talks
         page = safe_link(e.get("location", "")) or safe_link(e.get("url", "")) or series.get("url", "")
         if feed.get("style") == "researchseminars":

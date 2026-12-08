@@ -171,6 +171,14 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(any("meeting join link" in e for e in errs))
         self.assertEqual(self._series_ok(), [])
 
+    def test_calendar_title_match_and_since(self):
+        cal = ("BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:a\nDTSTART:20130101T150000Z\nSUMMARY:Teaching students about tides\nEND:VEVENT\n"
+               "BEGIN:VEVENT\nUID:b\nDTSTART:20260301T150000Z\nSUMMARY:Storm surge models\nDESCRIPTION:Students welcome\nEND:VEVENT\n"
+               "BEGIN:VEVENT\nUID:c\nDTSTART:20260401T150000Z\nSUMMARY:Ocean literacy in the classroom\nEND:VEVENT\nEND:VCALENDAR\n")
+        feed = {"url": "https://example.org/c.ics", "match": "STUDENT|CLASSROOM", "match_title": True, "since": "2024-01-01"}
+        got = sources.from_calendar({"id": "n", "url": "https://example.org"}, feed, lambda req, timeout=0: io.BytesIO(cal.encode()))
+        self.assertEqual([t["title"] for t in got], ["Ocean literacy in the classroom"])
+
     def test_graduate_defense_is_a_talk_type(self):
         talk = {"title": "x", "start": "2027-02-12T14:00", "speakers": [{"name": "A"}], "page": "https://example.org/d"}
         for kind in ("graduate defense", "Graduate defense", "defense", "Dissertation defense"):

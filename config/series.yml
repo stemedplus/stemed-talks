@@ -7,6 +7,8 @@
 #              timezone: for feeds whose times carry no zone
 #              match: a pattern a talk's title or description must contain (for a campus-wide calendar)
 #              type: rss, for an RSS feed of events whose description starts with the date and time (NSF's)
+#              match_title: true to look for match in the title only (for calendars whose descriptions mention everything)
+#              since: skip events before this date (for a feed that carries a long archive)
 #              max_hours: skip events longer than this (default 12: courses and institutes are not talks)
 #   youtube: {playlist: ID} or {channel: ID}, optional match: a pattern a video title must contain
 #   status:  a note for maintainers, e.g. "asked for a feed on 2026-12-08"
@@ -28,7 +30,7 @@ series:
         timezone: America/New_York
         match: "\\bEDU\\b|EDUCATION|STEM|LEARNING|TEACH|TRAINING|TRAINEESHIP|WORKFORCE|STUDENT|UNDERGRAD|GRADUATE|FELLOWSHIP|POSTDOC|BACHELOR|NOYCE|IUSE|ITEST|AISL|DRK|DISCOVERY RESEARCH|ECR|CORE RESEARCH|ATE\\b|ADVANCED TECHNOLOGICAL|S-STEM|SCHOLARSHIP|HSI|HISPANIC|HBCU|TCUP|TRIBAL|LSAMP|INCLUDES|AGEP|BROADEN|CAREER|MID-CAREER|REU\\b|RESEARCH EXPERIENCES|RET\\b|CSFORALL|COMPUTER SCIENCE FOR ALL|EPSCOR|PRIMARILY UNDERGRADUATE|\\bRUI\\b|EXLENT|EXPERIENTIAL"
 
-  - id: noaa-education-seminars
+  - id: noaa-education
     name: NOAA Science Seminar Series (education talks)
     host: National Oceanic and Atmospheric Administration (NOAA Office of Education and partners)
     url: https://www.star.nesdis.noaa.gov/star/NOAAScienceSeminars.php
@@ -39,7 +41,9 @@ series:
       - url: "https://calendar.google.com/calendar/ical/noaa.gov_49443234363332%40resource.calendar.google.com/public/basic.ics"
         style: plain
         timezone: America/New_York
-        match: "EDUCATION|EDUCATOR|TEACH|STUDENT|CLASSROOM|SCHOOL|B-WET|BWET|MWEE|WATERSHED EDUCATION|LITERACY|CURRICUL|LEARNING|SCHOLARSHIP|EDUCATIONAL PARTNERSHIP|EPP/MSI"
+        match: "\\bEDUCAT|\\bTEACH(ER|ERS|ING)\\b(?! US)|\\bSTUDENTS?\\b|CLASSROOM|\\bK-12\\b|\\bB-?WET\\b|\\bMWEE\\b|\\bLITERACY\\b|CURRICUL|\\bEPP/MSI\\b|PLANET STEWARDS"
+        match_title: true
+        since: "2024-01-01"
 
   - id: ies-webinars
     name: IES funding webinars and office hours
