@@ -28,6 +28,37 @@ series:
         timezone: America/New_York
         match: "\\bEDU\\b|EDUCATION|STEM|LEARNING|TEACH|TRAINING|TRAINEESHIP|WORKFORCE|STUDENT|UNDERGRAD|GRADUATE|FELLOWSHIP|POSTDOC|BACHELOR|NOYCE|IUSE|ITEST|AISL|DRK|DISCOVERY RESEARCH|ECR|CORE RESEARCH|ATE\\b|ADVANCED TECHNOLOGICAL|S-STEM|SCHOLARSHIP|HSI|HISPANIC|HBCU|TCUP|TRIBAL|LSAMP|INCLUDES|AGEP|BROADEN|CAREER|MID-CAREER|REU\\b|RESEARCH EXPERIENCES|RET\\b|CSFORALL|COMPUTER SCIENCE FOR ALL|EPSCOR|PRIMARILY UNDERGRADUATE|\\bRUI\\b|EXLENT|EXPERIENTIAL"
 
+  - id: noaa-education-seminars
+    name: NOAA Science Seminar Series (education talks)
+    host: National Oceanic and Atmospheric Administration (NOAA Office of Education and partners)
+    url: https://www.star.nesdis.noaa.gov/star/NOAAScienceSeminars.php
+    kind: webinar
+    registration: varies
+    about: Education talks from NOAA's government-wide seminar calendar, including B-WET, environmental literacy, and NOAA Office of Education programs.
+    feeds:
+      - url: "https://calendar.google.com/calendar/ical/noaa.gov_49443234363332%40resource.calendar.google.com/public/basic.ics"
+        style: plain
+        timezone: America/New_York
+        match: "EDUCATION|EDUCATOR|TEACH|STUDENT|CLASSROOM|SCHOOL|B-WET|BWET|MWEE|WATERSHED EDUCATION|LITERACY|CURRICUL|LEARNING|SCHOLARSHIP|EDUCATIONAL PARTNERSHIP|EPP/MSI"
+
+  - id: ies-webinars
+    name: IES funding webinars and office hours
+    host: Institute of Education Sciences, U.S. Department of Education
+    url: https://ies.ed.gov/funding/help
+    kind: funding webinar
+    registration: required
+    about: NCER and NCSER program officers on upcoming grant competitions, including STEM education research grants, research training, and From Seedlings to Scale; plus REL webinars.
+    status: No events feed (IES gives a calendar file per event and a news RSS only). Add STEM-relevant webinars and office hours by hand from ies.ed.gov/learn/events, or ask IES for an events feed.
+
+  - id: nasa-stem-webinars
+    name: NASA Science Activation and STEM Engagement webinars
+    host: NASA (Science Mission Directorate and Office of STEM Engagement)
+    url: https://science.nasa.gov/learn/events-activities
+    kind: webinar
+    registration: varies
+    about: Virtual events for educators from NASA's Science Activation teams (including the NASA HEAT and AAPT monthly workshops for introductory physics teachers) and MUREP and Space Grant webinars.
+    status: No feed found. Add educator webinars by hand, or ask NASA Science Activation for a calendar feed.
+
   - id: nih-webinars
     name: NIH grants webinars
     host: U.S. National Institutes of Health
