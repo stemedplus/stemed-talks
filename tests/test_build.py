@@ -15,7 +15,7 @@ ESME = "\r\n".join([
     "BEGIN:VEVENT", "SUMMARY:Ana Lee (State University)", "DTSTART:20261215T160000Z", "DTEND:20261215T170000Z",
     "UID:ESME/80",
     'DESCRIPTION:Title: <a href="https://researchseminars.org/talk/ESME/80/">Proof in first-year calculus</a>\\nby Ana',
-    " Lee (State University) as part of Online Seminar\\n\\n\\nAbstract\\nHow students learn to write proofs.",
+    " Lee (State University) as part of Online Seminar\\n\\n\\nAbstract\\nHow students learn to write proofs. Zoom link: https://cornell.zoom.us/j/9",
     "LOCATION:https://researchseminars.org/talk/ESME/80/", "URL:https://cornell.zoom.us/j/123", "END:VEVENT",
     "BEGIN:VEVENT", "SUMMARY:Bo Chen (Tech)", "DTSTART:20261001T160000Z", "UID:ESME/79",
     'DESCRIPTION:Title: <a href="https://researchseminars.org/talk/ESME/79/">Active learning in linear algebra</a>\\nby Bo Chen\\n\\nAbstract\\nTBA',
@@ -123,6 +123,13 @@ class BuildTests(unittest.TestCase):
             self.assertIn("esme:ESME/79", {i["id"] for i in d2["items"]})
         finally:
             ESME = saved
+
+    def test_join_links_are_removed_from_text(self):
+        t = sources.clip("Great talk. To join the seminar, go to https://cornell.zoom.us/j/169462410 Passcode: 1234. More.")
+        self.assertNotIn("zoom", t)
+        self.assertNotIn("1234", t)
+        self.assertIn("see the talk page to join", t)
+        self.assertIn("More.", t)
 
     def test_names_and_links(self):
         self.assertEqual(sources.name_key("Dr. José  Pérez-López, PhD"), "jose perez lopez")

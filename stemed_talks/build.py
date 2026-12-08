@@ -175,6 +175,8 @@ def finish(t: dict, s: Optional[dict], now: dt.datetime, first_seen: Dict[str, s
     start = dt.datetime.fromisoformat(t["start"])
     end = dt.datetime.fromisoformat(t["end"]) if t.get("end") else start + dt.timedelta(hours=1)
     t.update({
+        "summary": sources.clip(t.get("summary", "")),   # also cleans talks carried over from earlier days
+        "title": sources.scrub(t["title"]),
         "speakers": speakers,
         "series": t.get("series") or s.get("id", ""),
         "series_name": s.get("name", ""),

@@ -52,8 +52,16 @@ def text_of(markup: str) -> str:
     return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", markup)).strip()
 
 
+def scrub(text: str) -> str:
+    """Remove meeting join links (and passcodes or meeting IDs given with them) from free text."""
+    text = re.sub(r"(?i)(passcode|password|meeting id|webinar id)\s*[:#]?\s*[\w-]+", "", text or "")
+    text = re.sub(r"(?i)(to join[^.:\n]*[:,]?\s*)?(go to\s*)?\S*(" + JOIN_LINK.pattern + r")\S*",
+                  "(see the talk page to join)", text)
+    return re.sub(r"(\(see the talk page to join\)\s*)+", "(see the talk page to join) ", text)
+
+
 def clip(text: str, n: int = SUMMARY_CHARS) -> str:
-    text = re.sub(r"\s+", " ", text or "").strip()
+    text = re.sub(r"\s+", " ", scrub(text)).strip()
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
 
