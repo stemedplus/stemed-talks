@@ -92,6 +92,7 @@ series:
     about: Workshops and talks on evidence-based teaching from the first teaching center in the US (founded 1962).
     feeds:
       - {url: "https://events.umich.edu/group/1006/ical", style: plain, timezone: America/Detroit}
+    status: "U-M's calendar answers our daily build with 403 Forbidden (it works in a browser). Ask U-M or CRLT to allow STEMEd+ Talks to read the feed."
 
   - id: illinois-citl
     name: The Art of Teaching Lunchtime Seminar Series
@@ -101,7 +102,7 @@ series:
     registration: required
     about: Faculty from across the disciplines share strategies on the art and science of teaching and learning.
     feeds:
-      - {url: "https://calendars.illinois.edu/ical/5064.ics", style: plain, timezone: America/Chicago, match: "Art of Teaching|Lunchtime Seminar"}
+      - {url: "https://calendars.illinois.edu/icalOutlook/5064.ics", style: plain, timezone: America/Chicago, match: "Art of Teaching|Lunchtime Seminar"}
     status: Feed address not yet confirmed; check that talks appear after the next build.
 
   - id: usm-stemed-speakers
