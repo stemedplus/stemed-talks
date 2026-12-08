@@ -20,6 +20,7 @@ ESME = "\r\n".join([
     "BEGIN:VEVENT", "SUMMARY:Bo Chen (Tech)", "DTSTART:20261001T160000Z", "UID:ESME/79",
     'DESCRIPTION:Title: <a href="https://researchseminars.org/talk/ESME/79/">Active learning in linear algebra</a>\\nby Bo Chen\\n\\nAbstract\\nTBA',
     "LOCATION:https://researchseminars.org/talk/ESME/79/", "END:VEVENT",
+    "BEGIN:VEVENT", "SUMMARY:A two-year course", "DTSTART:20250801T000000Z", "DTEND:20270801T000000Z", "UID:ESME/90", "END:VEVENT",
     "BEGIN:VEVENT", "SUMMARY:Cancelled talk", "DTSTART;TZID=America/New_York:20261220T110000", "UID:ESME/81",
     "STATUS:CANCELLED", "END:VEVENT",
     "END:VCALENDAR", ""])
@@ -89,6 +90,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(t["status"], "upcoming")
         self.assertIn("Mathematics", t["disciplines"])
         self.assertNotIn("esme:ESME/81", by)                                                # cancelled
+        self.assertNotIn("esme:ESME/90", by)                                                # a course, not a talk
         past = by["esme:ESME/79"]
         self.assertEqual(past["recording"], "https://www.youtube.com/watch?v=abc123")      # video matched to its talk
         self.assertEqual(past["summary"], "")                                               # "TBA" dropped

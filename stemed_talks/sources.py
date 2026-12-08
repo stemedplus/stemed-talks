@@ -81,6 +81,8 @@ def from_calendar(series: dict, feed: dict, opener: Opener = urlopen) -> List[di
     for e in ics.events(raw, feed.get("timezone", "UTC")):
         if (e.get("status") or "").upper() == "CANCELLED":
             continue
+        if e.get("end") and (e["end"] - e["start"]).total_seconds() > feed.get("max_hours", 12) * 3600:
+            continue   # courses, institutes, and conferences that run for days are not talks
         desc = e.get("description", "")
         page = safe_link(e.get("location", "")) or safe_link(e.get("url", "")) or series.get("url", "")
         if feed.get("style") == "researchseminars":

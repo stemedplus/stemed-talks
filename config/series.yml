@@ -31,6 +31,26 @@ series:
     feeds:
       - {url: "https://researchseminars.org/seminar/ESME/ics", style: researchseminars}
 
+  - id: cirtl
+    name: CIRTL Network online events
+    host: Center for the Integration of Research, Teaching, and Learning (CIRTL Network)
+    url: https://www.cirtl.net/events
+    kind: workshop
+    registration: required
+    about: Online workshops and talks on STEM teaching, mentoring, and academic careers for graduate students, postdocs, and early-career faculty.
+    feeds:
+      - {url: "https://cirtl.net/?post_type=tribe_events&ical=1&eventDisplay=list", style: plain, timezone: America/Chicago}
+
+  - id: narst-webinars
+    name: NARST Virtual Events and Webinars
+    host: NARST (science education research)
+    url: https://narst.org/virtual-events-webinars
+    kind: webinar
+    registration: required
+    disciplines: [Science Education]
+    about: Webinars on science education research, including the monthly Career Steps series for graduate students.
+    status: No feed found. Ask NARST for a calendar feed.
+
   - id: rpf-computing-ed
     name: Raspberry Pi Foundation Computing Education Research Seminars
     host: Raspberry Pi Foundation
