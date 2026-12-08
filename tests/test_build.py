@@ -140,6 +140,22 @@ class BuildTests(unittest.TestCase):
         got = sources.from_calendar({"id": "x", "url": ""}, {"url": "https://example.edu/c.ics", "match": "STEMEd Speaker"}, opener)
         self.assertEqual([t["title"] for t in got], ["STEMEd Speaker Series: Dr. A"])
 
+    def test_nsf_events_rss(self):
+        rss = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>Accelerated Bachelor's to PhD Informational Webinar</title>
+<link>https://www.nsf.gov/events/accelerated-bachelors-phd-informational-webinar/2027-01-15</link>
+<pubDate>Fri, 15 Jan 2027 16:00:00 -0500</pubDate>
+<description><![CDATA[ <p>Jan 15 2027 4:00PM to Jan 15 2027 5:00PM EST</p> The NSF AccelPhD program will host a webinar.]]></description></item>
+<item><title>NSF DMREF webinar</title><link>https://www.nsf.gov/events/dmref/2027-01-16</link>
+<pubDate>Sat, 16 Jan 2027 14:00:00 -0500</pubDate><description>Jan 16 2027 2:00PM to Jan 16 2027 3:00PM EST Materials.</description></item>
+</channel></rss>"""
+        opener = lambda req, timeout=None: io.BytesIO(rss.encode())
+        got = sources.from_events_rss({"id": "nsf", "url": ""}, {"url": "https://example.gov/rss.xml", "match": "BACHELOR|EDUCATION"}, opener)
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["start"], "2027-01-15T21:00:00+00:00")
+        self.assertEqual(got[0]["end"], "2027-01-15T22:00:00+00:00")
+        self.assertEqual(got[0]["summary"], "The NSF AccelPhD program will host a webinar.")
+
     def test_names_and_links(self):
         self.assertEqual(sources.name_key("Dr. José  Pérez-López, PhD"), "jose perez lopez")
         self.assertEqual(sources.safe_link("https://us02web.zoom.us/j/1"), "")

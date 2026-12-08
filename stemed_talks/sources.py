@@ -118,6 +118,42 @@ def from_calendar(series: dict, feed: dict, opener: Opener = urlopen) -> List[di
     return out
 
 
+# ---------- event RSS (NSF and others: pubDate is the start; the description starts "Dec 8 2026 2:30PM to ...") ----------
+WHEN = re.compile(r"([A-Z][a-z]{2} \d{1,2} \d{4} \d{1,2}:\d{2}[AP]M) to ([A-Z][a-z]{2} \d{1,2} \d{4} \d{1,2}:\d{2}[AP]M)")
+
+
+def from_events_rss(series: dict, feed: dict, opener: Opener = urlopen) -> List[dict]:
+    from email.utils import parsedate_to_datetime
+    root = ET.fromstring(fetch(feed["url"], opener))
+    zone = ics._zone(feed.get("timezone", "America/New_York"))
+    out = []
+    for it in root.iter("item"):
+        title = text_of(it.findtext("title", ""))
+        desc = text_of(it.findtext("description", ""))
+        link = safe_link(it.findtext("link", ""))
+        if feed.get("match") and not re.search(feed["match"], title, re.I):
+            continue   # titles name the program; descriptions mention students and STEM in passing
+        m = WHEN.search(desc)
+        try:
+            if m:
+                start = dt.datetime.strptime(m.group(1), "%b %d %Y %I:%M%p").replace(tzinfo=zone)
+                end = dt.datetime.strptime(m.group(2), "%b %d %Y %I:%M%p").replace(tzinfo=zone)
+            else:
+                start, end = parsedate_to_datetime(it.findtext("pubDate", "")), None
+        except (TypeError, ValueError):
+            continue
+        if end and (end - start).total_seconds() > feed.get("max_hours", 12) * 3600:
+            continue
+        summary = WHEN.sub("", desc, count=1).strip(" -")
+        summary = re.sub(r"^\s*(E[SD]T|C[SD]T|M[SD]T|P[SD]T)\s*", "", summary)
+        out.append({
+            "id": f"{series['id']}:{talk_id(link or title, start.isoformat())}",
+            "title": title, "speakers": [], "start": start.astimezone(dt.timezone.utc).isoformat(),
+            "end": end.astimezone(dt.timezone.utc).isoformat() if end else "",
+            "page": link or series.get("url", ""), "summary": clip(summary), "source": "rss"})
+    return out
+
+
 # ---------- YouTube ----------
 YT_NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
          "media": "http://search.yahoo.com/mrss/"}

@@ -6,6 +6,7 @@
 #              style: researchseminars (researchseminars.org exports) or plain (SUMMARY is the title)
 #              timezone: for feeds whose times carry no zone
 #              match: a pattern a talk's title or description must contain (for a campus-wide calendar)
+#              type: rss, for an RSS feed of events whose description starts with the date and time (NSF's)
 #              max_hours: skip events longer than this (default 12: courses and institutes are not talks)
 #   youtube: {playlist: ID} or {channel: ID}, optional match: a pattern a video title must contain
 #   status:  a note for maintainers, e.g. "asked for a feed on 2026-12-08"
@@ -13,6 +14,38 @@
 # We do not scrape: we use feeds a series publishes, or ask permission.
 
 series:
+  # ---------- Federal funding webinars ----------
+  - id: nsf-webinars
+    name: NSF funding webinars and office hours
+    host: U.S. National Science Foundation
+    url: https://www.nsf.gov/events
+    kind: funding webinar
+    registration: required
+    about: Program webinars and virtual office hours from NSF program directors, for programs in STEM education, training, and broadening participation, and for CAREER and other programs open to STEM education researchers.
+    feeds:
+      - type: rss
+        url: "https://www.nsf.gov/rss/rss_www_events.xml"
+        timezone: America/New_York
+        match: "\\bEDU\\b|EDUCATION|STEM|LEARNING|TEACH|TRAINING|TRAINEESHIP|WORKFORCE|STUDENT|UNDERGRAD|GRADUATE|FELLOWSHIP|POSTDOC|BACHELOR|NOYCE|IUSE|ITEST|AISL|DRK|DISCOVERY RESEARCH|ECR|CORE RESEARCH|ATE\\b|ADVANCED TECHNOLOGICAL|S-STEM|SCHOLARSHIP|HSI|HISPANIC|HBCU|TCUP|TRIBAL|LSAMP|INCLUDES|AGEP|BROADEN|CAREER|MID-CAREER|REU\\b|RESEARCH EXPERIENCES|RET\\b|CSFORALL|COMPUTER SCIENCE FOR ALL|EPSCOR|PRIMARILY UNDERGRADUATE|\\bRUI\\b|EXLENT|EXPERIENTIAL"
+
+  - id: nih-webinars
+    name: NIH grants webinars
+    host: U.S. National Institutes of Health
+    url: https://grants.nih.gov/news-events/calendar-of-events
+    kind: funding webinar
+    registration: required
+    about: Pre-application and technical assistance webinars, including for SEPA and R25 research education programs.
+    status: No calendar feed (NIH offers news RSS only). Add SEPA and R25 webinars by hand from the NIH Grants Calendar of Events, or ask NIH OER for a feed.
+
+  - id: nifa-webinars
+    name: USDA NIFA funding webinars
+    host: USDA National Institute of Food and Agriculture
+    url: https://www.nifa.usda.gov/events
+    kind: funding webinar
+    registration: required
+    about: Technical assistance webinars for NIFA programs, including Higher Education Challenge, SPECA, and AFRI Education and Workforce Development.
+    status: No calendar feed (email newsletter only). Add education-program webinars by hand, or ask NIFA for a feed.
+
   - id: dber-all
     name: STEM DBER Alliance (DBER-ALL) Webinar Series
     host: STEM DBER Alliance

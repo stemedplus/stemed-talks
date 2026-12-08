@@ -30,7 +30,7 @@ from . import feeds, ics, plain_list, sources, stemed_tagging
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ("talks.js", "stemedplus-commons-logo.png", "stemedplus-commons-logo-white.png",
           "stemedplus-theme.css", "manrope.woff")
-KINDS = ("seminar", "webinar", "colloquium", "defense", "panel", "workshop", "keynote")
+KINDS = ("seminar", "webinar", "colloquium", "defense", "panel", "workshop", "keynote", "funding webinar")
 CALENDAR_PAST_DAYS = 30
 UTC = dt.timezone.utc
 
@@ -112,7 +112,8 @@ def gather(series: List[dict], opener=urlopen) -> Dict[str, object]:
         talks: List[dict] = []
         try:
             for f in s.get("feeds") or []:
-                talks += sources.from_calendar(s, f, opener)
+                read = sources.from_events_rss if f.get("type") == "rss" else sources.from_calendar
+                talks += read(s, f, opener)
             if s.get("youtube"):
                 talks += attach_recordings(talks, sources.from_youtube(s, opener, key))
         except (sources.SourceError,) + ET_ERRORS as exc:
