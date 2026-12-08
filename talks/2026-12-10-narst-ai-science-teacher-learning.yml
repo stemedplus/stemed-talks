@@ -1,0 +1,14 @@
+# From NARST's public Virtual Events and Webinars page.
+title: "Capitalizing on Artificial Intelligence to Create Critical Entry Points That Support Science Teacher Learning and the Work of Science Teaching"
+series: narst-webinars
+kind: webinar
+start: "2026-12-10T12:00"
+timezone: America/New_York
+duration_minutes: 60
+speakers:
+  - {name: Jamie Mikeska}
+  - {name: Natalie King}
+  - {name: Yizhu Gao}
+page: https://narst.org/virtual-events-list#webinar_110
+registration: required
+registration_url: https://members.narst.org/event/AI4STEM_Part_3

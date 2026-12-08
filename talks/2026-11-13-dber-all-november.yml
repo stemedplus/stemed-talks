@@ -1,0 +1,13 @@
+# From the STEM DBER Alliance's public website.
+title: "STEM DBER Alliance Seminar, November 2026"
+series: dber-all
+kind: webinar
+start: "2026-11-13T14:00"
+timezone: America/New_York
+duration_minutes: 75
+speakers:
+  - {name: Jennifer Doherty, affiliation: Michigan State University, talk: "Students' intuitive resources for reasoning about gradient-driven flow (biology)"}
+  - {name: Maia Popova, affiliation: UNC Greensboro, talk: "How students reason with and about scientific representations (chemistry)"}
+page: https://sites.google.com/view/stemdberalliance
+registration: required
+disciplines: [Biology, Chemistry]

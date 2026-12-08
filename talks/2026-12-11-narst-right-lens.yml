@@ -1,0 +1,14 @@
+# From NARST's public Virtual Events and Webinars page.
+title: "Finding the Right Lens for Your Research"
+series: narst-webinars
+kind: webinar
+start: "2026-12-11T14:00"
+timezone: America/New_York
+duration_minutes: 90
+speakers:
+  - {name: Justina Ogodo, affiliation: Baylor University}
+  - {name: Dana Morris, affiliation: University of Texas at Tyler}
+  - {name: Marsha Simon, affiliation: Valdosta State University}
+page: https://narst.org/virtual-events-list#webinar_111
+registration: required
+registration_url: https://members.narst.org/event/Finding_The_Right_Lens

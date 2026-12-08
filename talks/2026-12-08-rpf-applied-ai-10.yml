@@ -1,0 +1,21 @@
+# From the Raspberry Pi Foundation's public seminars page.
+title: "From tool users to model builders: Integrating student learning of AI into interdisciplinary middle school inquiry"
+series: rpf-computing-ed
+kind: seminar
+start: "2026-12-08T17:00"
+timezone: Europe/London
+duration_minutes: 90
+speakers:
+  - {name: Fred Martin, affiliation: University of Texas at San Antonio}
+  - {name: Deepti Tagare, affiliation: University of Texas at San Antonio}
+  - {name: Lucretia M. Fraga, affiliation: University of the Incarnate Word}
+  - {name: Lijun Ni, affiliation: "University at Albany, SUNY"}
+  - {name: Lin Zhu, affiliation: "University at Albany, SUNY", stage: graduate student}
+  - {name: Ismaila Temitayo Sanusi, affiliation: University of Texas at San Antonio}
+  - {name: Hailey Muñiz, affiliation: University of Texas at San Antonio, stage: undergraduate}
+  - {name: Varsha Yerram, affiliation: "University at Albany, SUNY", stage: undergraduate}
+  - {name: Diane Schilder, affiliation: evaluation consultant}
+page: https://www.raspberrypi.org/research-impact/research/seminars
+registration: required
+registration_url: https://rpf.io/applied-ai-10
+summary: A partnership with middle school teachers in Texas and New York to build AI skills, and the classroom projects that followed, with an argument for teaching students to critique AI rather than treat it as a black box.

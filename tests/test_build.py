@@ -69,7 +69,9 @@ class BuildTests(unittest.TestCase):
     def setUp(self):
         sources.time.sleep = lambda s: None
         self._series = build.load_series
-        build.load_series = lambda: SERIES
+        mine = {x["id"] for x in SERIES}
+        extra = [x for x in self._series() if x["id"] not in mine and not (x.get("feeds") or x.get("youtube"))]
+        build.load_series = lambda: SERIES + extra
 
     def tearDown(self):
         build.load_series = self._series

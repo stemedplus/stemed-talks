@@ -51,7 +51,7 @@ def load_series() -> List[dict]:
 
 def check_talk(t: dict, name: str, series_ids: set) -> List[str]:
     errs = []
-    for key in ("title", "start", "speakers"):
+    for key in ("title", "start"):
         if not t.get(key):
             errs.append(f"{name}: needs {key}")
     if t.get("series") and t["series"] not in series_ids:
@@ -91,7 +91,7 @@ def load_shared(series_ids: set) -> List[dict]:
             "id": f"shared:{path.stem}", "title": t["title"].strip(), "series": t.get("series", ""),
             "kind": t.get("kind", ""), "host": t.get("host", ""),
             "speakers": [{k: str(v).strip() for k, v in s.items() if k in ("name", "affiliation", "stage", "profile", "talk")}
-                         for s in t["speakers"]],
+                         for s in (t.get("speakers") or [])],
             "start": start.astimezone(UTC).isoformat(), "end": end.astimezone(UTC).isoformat(),
             "page": t.get("page", ""), "registration": t.get("registration", ""),
             "registration_url": t.get("registration_url", ""), "recording": t.get("recording", ""),
