@@ -171,6 +171,13 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(any("meeting join link" in e for e in errs))
         self.assertEqual(self._series_ok(), [])
 
+    def test_graduate_defense_is_a_talk_type(self):
+        talk = {"title": "x", "start": "2027-02-12T14:00", "speakers": [{"name": "A"}], "page": "https://example.org/d"}
+        for kind in ("graduate defense", "Graduate defense", "defense", "Dissertation defense"):
+            self.assertEqual(build.check_talk({**talk, "kind": kind}, "t.yml", set()), [], kind)
+            self.assertEqual(build.kind_of(kind), "graduate defense")
+        self.assertTrue(build.check_talk({**talk, "kind": "party"}, "t.yml", set()))
+
     def _series_ok(self):
         real = self._series()
         ids = {s["id"] for s in real}

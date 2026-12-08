@@ -30,7 +30,15 @@ from . import feeds, ics, plain_list, sources, stemed_tagging
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ("talks.js", "stemedplus-commons-logo.png", "stemedplus-commons-logo-white.png",
           "stemedplus-theme.css", "manrope.woff")
-KINDS = ("seminar", "webinar", "colloquium", "defense", "panel", "workshop", "keynote", "funding webinar")
+KINDS = ("seminar", "webinar", "colloquium", "graduate defense", "panel", "workshop", "keynote", "funding webinar")
+KIND_ALIASES = {"defense": "graduate defense", "defence": "graduate defense", "graduate defence": "graduate defense",
+                "thesis defense": "graduate defense", "dissertation defense": "graduate defense"}
+
+
+def kind_of(value):
+    """A talk type as the board writes it: lower case, any of its other spellings mapped to the one in KINDS."""
+    k = " ".join(str(value or "").lower().split())
+    return KIND_ALIASES.get(k, k)
 CALENDAR_PAST_DAYS = 30
 UTC = dt.timezone.utc
 
@@ -56,7 +64,7 @@ def check_talk(t: dict, name: str, series_ids: set) -> List[str]:
             errs.append(f"{name}: needs {key}")
     if t.get("series") and t["series"] not in series_ids:
         errs.append(f"{name}: series '{t['series']}' is not in config/series.yml")
-    if t.get("kind") and t["kind"] not in KINDS:
+    if t.get("kind") and kind_of(t["kind"]) not in KINDS:
         errs.append(f"{name}: kind must be one of {', '.join(KINDS)}")
     if t.get("registration") not in (None, "required", "open"):
         errs.append(f"{name}: registration must be required or open")
@@ -89,7 +97,7 @@ def load_shared(series_ids: set) -> List[dict]:
         end = start + dt.timedelta(minutes=int(t.get("duration_minutes", 60)))
         out.append({
             "id": f"shared:{path.stem}", "title": t["title"].strip(), "series": t.get("series", ""),
-            "kind": t.get("kind", ""), "host": t.get("host", ""),
+            "kind": kind_of(t.get("kind")), "host": t.get("host", ""),
             "speakers": [{k: str(v).strip() for k, v in s.items() if k in ("name", "affiliation", "stage", "profile", "talk")}
                          for s in (t.get("speakers") or [])],
             "start": start.astimezone(UTC).isoformat(), "end": end.astimezone(UTC).isoformat(),
@@ -182,7 +190,7 @@ def finish(t: dict, s: Optional[dict], now: dt.datetime, first_seen: Dict[str, s
         "series": t.get("series") or s.get("id", ""),
         "series_name": s.get("name", ""),
         "host": t.get("host") or s.get("host", ""),
-        "kind": t.get("kind") or s.get("kind", "seminar"),
+        "kind": kind_of(t.get("kind") or s.get("kind", "seminar")),
         "registration": t.get("registration") or ("required" if s.get("registration") == "required" else
                                                     "open" if s.get("registration") == "open" else ""),
         "page": sources.safe_link(t.get("page", "")) or s.get("url", ""),
@@ -265,7 +273,7 @@ def run(out: Path, previous: Optional[str], now: dt.datetime, opener=urlopen, of
         "disciplines": [d["label"] for d in stemed_tagging.disciplines()],
         "topics": [{"id": t["id"], "label": t["label"]} for t in stemed_tagging.topics()],
         "series": [{"id": s["id"], "name": s["name"], "host": s.get("host", ""), "url": s.get("url", ""),
-                    "kind": s.get("kind", ""), "about": s.get("about", ""), "registration": s.get("registration", ""),
+                    "kind": kind_of(s.get("kind")), "about": s.get("about", ""), "registration": s.get("registration", ""),
                     "count": counts[s["id"]], "has_feed": bool(s.get("feeds") or s.get("youtube"))} for s in series],
         "review": review,
         "items": items,

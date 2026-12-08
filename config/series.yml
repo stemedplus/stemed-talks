@@ -1,5 +1,5 @@
 # Talk series STEMEd+ Talks follows. Each series has:
-#   id, name, host, url (the series' own page), kind (seminar, webinar, colloquium, defense), about,
+#   id, name, host, url (the series' own page), kind (seminar, webinar, colloquium, graduate defense, panel, workshop, keynote, funding webinar), about,
 #   registration: required | open | varies   (how people usually join; talks can say otherwise)
 #   disciplines: optional STEMEd+ fields to add to every talk in the series (talks are also tagged from their text)
 #   feeds:   calendar (iCalendar) feeds the series publishes for subscribers

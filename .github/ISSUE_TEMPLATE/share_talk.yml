@@ -17,7 +17,7 @@ body:
     id: kind
     attributes:
       label: Kind of talk
-      options: [Seminar, Webinar, Colloquium, Graduate defense, Panel, Workshop, Keynote]
+      options: [Seminar, Webinar, Colloquium, Graduate defense, Panel, Workshop, Keynote, Funding webinar]
     validations: {required: true}
   - type: textarea
     id: speakers
