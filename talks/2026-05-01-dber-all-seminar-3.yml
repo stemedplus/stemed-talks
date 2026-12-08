@@ -1,0 +1,14 @@
+# Shared from the public announcement of DBER-All Seminar #3 (RUME list, spring 2026).
+title: "STEM DBER Alliance Seminar #3"
+series: dber-all
+kind: webinar
+start: "2026-05-01T14:00"
+timezone: America/New_York
+duration_minutes: 75
+host: San Diego State University
+speakers:
+  - {name: Clausell Mathis, affiliation: Michigan State University, talk: Leveraging Cultural Resources to Support Sensemaking in Physics}
+  - {name: Alejandra Magana}
+page: https://sites.google.com/view/stemdberalliance
+registration: required
+disciplines: [Physics]

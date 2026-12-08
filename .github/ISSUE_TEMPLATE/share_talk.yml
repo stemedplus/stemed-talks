@@ -1,0 +1,66 @@
+name: Share a talk
+description: A seminar, webinar, colloquium, or graduate defense in STEM+ education, upcoming or recorded.
+title: "Talk: "
+labels: [talk]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing! Once a maintainer adds it, the talk shows on the board and in the STEMEd+ Talks calendar within 24 hours.
+        **Please do not paste a Zoom or Teams join link.** Give the page where people register or find how to join; we never post meeting links.
+        Have a STEMEd+ profile? Add it below and your name will link to it. No profile yet? [Join free](https://stemedplus.org/join-stemed/).
+  - type: input
+    id: title
+    attributes: {label: Title of the talk}
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of talk
+      options: [Seminar, Webinar, Colloquium, Graduate defense, Panel, Workshop, Keynote]
+    validations: {required: true}
+  - type: textarea
+    id: speakers
+    attributes:
+      label: Speakers
+      description: One per line - name, affiliation, career stage (graduate student, postdoc, faculty, ...), and STEMEd+ profile link if you have one.
+      placeholder: "Ana Lee, State University, graduate student, https://stemedplus.profile.hcommons.org/members/alee/"
+    validations: {required: true}
+  - type: input
+    id: when
+    attributes:
+      label: Date, time, and time zone
+      placeholder: "2027-02-12 2:00 PM, America/Chicago (or Central time)"
+    validations: {required: true}
+  - type: input
+    id: length
+    attributes: {label: Length, placeholder: 60 minutes}
+  - type: input
+    id: series
+    attributes: {label: Series or host (optional), placeholder: "Department of Physics seminar, University of ..."}
+  - type: dropdown
+    id: registration
+    attributes:
+      label: How do people join?
+      options: [Registration required, Open to all (the page has the link)]
+    validations: {required: true}
+  - type: input
+    id: page
+    attributes: {label: Page for the talk or registration (not a meeting link)}
+    validations: {required: true}
+  - type: input
+    id: recording
+    attributes: {label: Recording link, if it is or will be recorded (optional)}
+  - type: input
+    id: doi
+    attributes: {label: DOI, if the talk is in the STEMEd+ Library or elsewhere (optional)}
+  - type: textarea
+    id: summary
+    attributes: {label: Abstract or short description (optional)}
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Permission
+      options:
+        - label: The speakers are happy for this talk to be listed publicly.
+          required: true

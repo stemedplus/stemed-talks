@@ -1,0 +1,182 @@
+{
+ "version": 2,
+ "title": "STEMEd+ Commons topics",
+ "description": "The four topics used across STEMEd+ Commons (with the 17 shared disciplines in stemedplus_disciplines.json): what an item is about, across disciplines. An item can have several topics or none.",
+ "how_to_match": "An item gets a topic when (1) one of its board categories is listed under the topic's 'categories' (for example a Funding opportunity whose kinds include 'Outreach and informal learning'), or (2) its text matches the topic's 'terms' as whole words, ignoring case. Text is the item's title and summary (not eligibility, which lists institution types), people's academic interests, and Library deposits' titles, subjects, and keywords. Professional Development and Jobs use their own audience categories only, since their descriptions mention courses and schools whatever the setting. Items that match nothing are 'Other'.",
+ "levels_note": "Levels and settings (K-12, two-year colleges, undergraduate, graduate, informal) are a separate filter, not topics.",
+ "student_learning": {
+  "categories": {
+   "digest.keywords": [
+    "Conceptual understanding",
+    "Climate change conceptual understanding",
+    "Problem solving",
+    "Scientific reasoning",
+    "Quantitative reasoning",
+    "Critical thinking",
+    "Self-regulated learning",
+    "Study and learning strategies",
+    "Engagement",
+    "Understanding of the nature of science",
+    "Beliefs about the discipline and learning it"
+   ]
+  },
+  "match": {
+   "terms": "student learning|learning (?:outcomes?|gains?|progressions?|trajector(?:y|ies))|conceptual (?:understanding|change|knowledge)|misconceptions?|alternative conceptions?|(?:scientific|quantitative|mathematical|spatial|model-based) reasoning|problem[- ]solving|critical thinking|metacogniti(?:on|ve)|self[- ]regulated learning|learning strategies|study strategies|student engagement|sense[- ]making|knowledge integration",
+   "note": "Student learning is not a topic of its own: it is placed by where the learning happens. An item that matches these words or keywords goes to Informal education when it also matches Informal education, and to Formal education otherwise."
+  }
+ },
+ "topics": [
+  {
+   "id": "formal_education",
+   "label": "Formal education",
+   "definition": "Teaching and learning in schools, colleges, and universities: curriculum, instruction, and courses; teachers, faculty, and their preparation and professional learning; students' programs, mentoring, and careers; and the departments and institutions that run them.",
+   "categories": {
+    "funding.kinds": [
+     "Teaching and curriculum",
+     "K-12 and teachers",
+     "Classroom grants",
+     "Teaching travel and professional development",
+     "Students and training",
+     "Early career",
+     "Institutional capacity"
+    ],
+    "awards.recognizes": [
+     "Teaching",
+     "Curriculum and innovation",
+     "Mentoring",
+     "Service and leadership"
+    ],
+    "digest.keywords": [
+     "Teachers and teacher education",
+     "Teaching practices",
+     "Instructor beliefs about teaching",
+     "Active learning",
+     "Inquiry-based",
+     "Problem- or project-based",
+     "Flipped classroom",
+     "Student-centered",
+     "Laboratory",
+     "Lectures and large classes",
+     "Online learning",
+     "Hybrid / blended",
+     "K–12",
+     "Community and two-year colleges",
+     "Undergraduate education",
+     "Graduate education",
+     "Course-based or apprenticed research experiences",
+     "Field course, field trip, or field site"
+    ],
+    "pd.audiences": [
+     "K-12 teachers",
+     "Faculty and instructors",
+     "Graduate students and postdocs"
+    ],
+    "jobs.aud": [
+     "teaching",
+     "faculty",
+     "postdocs",
+     "graduates",
+     "staff"
+    ]
+   },
+   "match": {
+    "terms": "teach(?:ing|ers?)?|curricul(?:um|a|ar)|instruction(?:al)?|classrooms?|pedagog(?:y|ies|ical)|courses?|coursework|syllab(?:us|i)|k-?12|k–12|elementary|(?:middle|high|secondary|public|k-12) schools?|school (?:teachers?|students?|districts?|science|mathematics)|undergraduates?|graduate (?:education|students?|training|programs?)|community colleges?|two-year colleges?|faculty development|professional (?:development|learning)|teacher (?:education|preparation|leaders?)|pre-?service|in-?service|mentor(?:s|ing|ship)?|career (?:development|pathways?|readiness)|workforce (?:development|training)|active learning|inquiry|flipped|laborator(?:y|ies)|online (?:learning|courses?|teaching)",
+    "note": "Most STEMEd+ listings are about formal education, so this is the broadest topic. 'School' alone is not matched (School of Education), nor 'career' alone (Early Career Award). Items about museums, parks, and other out-of-school settings only are Informal education, not this."
+   }
+  },
+  {
+   "id": "informal_education",
+   "label": "Informal education",
+   "definition": "Learning outside school and college classes: museums, science centers, zoos, aquariums, parks, libraries, after-school and summer programs, citizen and community science, outreach, and public engagement with science.",
+   "categories": {
+    "funding.kinds": [
+     "Outreach and informal learning"
+    ],
+    "awards.recognizes": [
+     "Communication and public engagement"
+    ],
+    "digest.keywords": [
+     "Informal and out-of-school learning"
+    ],
+    "pd.audiences": [
+     "Informal educators"
+    ]
+   },
+   "match": {
+    "terms": "informal (?:science |stem )?(?:education|learning|educators?|settings?)|out[- ]of[- ]school|after[- ]?school|museums?|science cent(?:er|re)s?|planetari(?:um|ums|a)|zoos?|aquari(?:um|ums|a)|nature cent(?:er|re)s?|botanic(?:al)? gardens?|park rangers?|interpretive (?:programs?|naturalists?)|citizen science|community science|public engagement|outreach|summer camps?|maker ?spaces?|science festivals?|cooperative extension|4-h",
+    "note": "'Community' and 'public' alone are not matched; they are too broad (community college, public university)."
+   }
+  },
+  {
+   "id": "identity_equity_belonging",
+   "label": "Identity, equity, and belonging",
+   "definition": "Who takes part in STEM and education, on what terms, and how they see themselves there: identity, motivation, interest, self-efficacy, attitudes, sense of belonging, and persistence; equity, inclusion, and access; broadening participation of groups underrepresented in STEM; minority-serving institutions; disability and accessibility; culturally relevant teaching; and justice in STEM.",
+   "categories": {
+    "funding.kinds": [
+     "Broadening participation"
+    ],
+    "awards.recognizes": [
+     "Broadening participation"
+    ],
+    "digest.keywords": [
+     "Perceived stereotypes and climate",
+     "Self-efficacy",
+     "Interest",
+     "Task value",
+     "Goal orientation",
+     "Academic anxiety",
+     "Attitude toward the subject or behavior",
+     "Behavioral intention",
+     "Mindset / beliefs about ability",
+     "Sense of belonging",
+     "Disciplinary identity",
+     "Classroom community",
+     "Perceived real-world relevance"
+    ]
+   },
+   "match": {
+    "terms": "(?:science|stem|disciplinary|professional|teacher|engineering|math(?:ematics)?|physics|chemistry|geoscience|scientist|researcher|student) identit(?:y|ies)|identity development|motivation(?:al)?|sense of belonging|belonging|self[- ]efficacy|(?:student|science|stem) interest|interest in (?:science|stem|math\\w*|engineering|computing)|attitudes? (?:toward|towards|about)|mindsets?|(?:math|science|test|statistics) anxiety|persistence|science capital|career aspirations?|(?:student|teacher) retention|equit(?:y|able)|inclusi(?:on|ve)(?: excellence| teaching| pedagogy)?|broadening participation|underrepresent\\w*|under-represent\\w*|minoritized|marginali[sz]ed|first[- ]generation|low[- ]income|minority[- ]serving|hispanic[- ]serving|hbcus?|historically black|tribal colleges?|indigenous|native american|disabilit(?:y|ies)|accessib(?:le|ility)|anti[- ]?racis(?:m|t)|racism|racial|culturally (?:relevant|responsive|sustaining)|social justice|environmental justice|women in (?:stem|science|engineering|computing|physics|math\\w*)|gender (?:gap|equity|differences)|lgbtq\\+?|dei",
+    "note": "Merges the former topics Identity, motivation, and belonging and Equity and broadening participation. 'Identity' alone is not matched because it also means identity management and brand identity; it needs a field or person before it. Jobs are matched on their audience categories only, because nearly every ad ends with an equal opportunity statement."
+   }
+  },
+  {
+   "id": "assessment_evaluation_research",
+   "label": "Assessment, evaluation, and education research",
+   "definition": "Studying teaching and learning and measuring what works: education research and its methods (qualitative, quantitative, mixed, design-based), assessment and instrument design, psychometrics, program evaluation, learning analytics, and open and replicable education research.",
+   "categories": {
+    "funding.kinds": [
+     "Research"
+    ],
+    "awards.recognizes": [
+     "Education research"
+    ],
+    "digest.keywords": [
+     "Quasi-experimental",
+     "Randomized experiment",
+     "Longitudinal",
+     "Qualitative",
+     "Mixed methods",
+     "Case study",
+     "Design-based research",
+     "Program evaluation",
+     "Instrument development or validation",
+     "Meta-analysis or systematic review",
+     "Replication",
+     "Ethnographic study",
+     "Survey or questionnaire",
+     "Interview",
+     "Focus group",
+     "Observation (non-participant)",
+     "Learning analytics or system log data"
+    ],
+    "grad_programs": [
+     "all"
+    ]
+   },
+   "match": {
+    "terms": "assessments?|evaluat(?:ion|ions|ors?|ing programs?)|program evaluation|psychometric(?:s|ian)?|measurement|(?:survey|assessment|research) instruments?|instrument (?:development|validation)|validity|rubrics?|(?:assess(?:es|ed|ing)?|evaluat(?:e|es|ed|ing)) student (?:learning|understanding|work|thinking)|education(?:al)? research|research (?:methods?|design|experiences? for teachers)|education research(?:ers)?|qualitative|quantitative|mixed[- ]methods|design[- ]based research|discipline[- ]based education research|dber|learning analytics|meta[- ]analys(?:is|es)|systematic reviews?|randomi[sz]ed|quasi[- ]experiment(?:al|s)?|replication|open science",
+    "note": "Every STEM+ Education Research Graduate Program is in this topic. 'Research' alone is not matched; nearly every faculty job mentions it."
+   }
+  }
+ ]
+}

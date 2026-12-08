@@ -1,0 +1,13 @@
+# Shared from the public announcement of the first DBER-All webinar (CER community post, 2 Feb 2026).
+title: "STEM DBER Alliance Seminar #1: inaugural webinar"
+series: dber-all
+kind: webinar
+start: "2026-02-20T14:00"
+timezone: America/New_York
+duration_minutes: 75
+speakers:
+  - {name: Nicole LaDue}
+  - {name: Jon-Marc Rodriguez}
+page: https://sites.google.com/view/stemdberalliance
+registration: required
+summary: The first webinar of the cross-disciplinary STEM DBER Alliance series. Titles and abstracts are on the STEM DBER Alliance website.

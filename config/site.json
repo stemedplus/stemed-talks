@@ -1,0 +1,42 @@
+{
+  "title": "STEMEd+ Talks",
+  "tagline": "Seminars, webinars, graduate defenses, and recorded talks in STEM+ education, in one calendar you can subscribe to. A wider audience for every speaker, and a searchable record of the field's talks.",
+  "repo_url": "https://github.com/stemedplus/stemed-talks",
+  "site_url": "https://stemedplus.github.io/stemed-talks/",
+  "commons_home": "https://stemedplus.hcommons.org/",
+  "related": [
+    {
+      "name": "STEMEd+ Professional Development",
+      "url": "https://stemedplus.github.io/stemed-professional-development/",
+      "about": "programs for learning to teach with new tools"
+    },
+    {
+      "name": "STEMEd+ Library",
+      "url": "https://works.hcommons.org/collections/stemedplus/",
+      "about": "lessons and teaching materials shared by STEMEd+ members"
+    },
+    {
+      "name": "STEMEd+ Funding",
+      "url": "https://stemedplus.github.io/stemed-funding/",
+      "about": "open calls for STEM+ teaching and STEM+ education research"
+    },
+    {
+      "name": "STEMEd+ Conferences",
+      "url": "https://stemedplus.github.io/stemed-conferences/",
+      "about": "meetings, proposal deadlines, and travel support for STEM+ education"
+    },
+    {
+      "name": "STEMEd+ Digest",
+      "url": "https://stemedplus.github.io/STEMEd-Digest/",
+      "about": "new journal articles, preprints, and dissertations"
+    },
+    {
+      "name": "STEMEd+ Digital Tools",
+      "url": "https://stemedplus.github.io/stemed-digital-tools/",
+      "about": "free and open tools for STEM+ teaching"
+    }
+  ],
+  "feed_size": 100,
+  "library": "https://works.hcommons.org/collections/stemedplus/",
+  "group_url": ""
+}

@@ -1,0 +1,102 @@
+name: Update and publish
+
+# Every day: run the tests, check talks/*.yml, read every series' calendar feed and YouTube recordings,
+# and publish the site to GitHub Pages, including talks.ics, the one calendar groups and people subscribe to.
+# If a series' feed fails, its talks from the published talks.json are kept. Pull requests only run the checks.
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Refresh shared disciplines from stemedplus-theme
+        run: python -m stemed_talks.stemedplus_disciplines --refresh
+      - name: Refresh the shared STEMEd+ look
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/stemedplus/stemedplus-theme.git "$RUNNER_TEMP/stemedplus-theme"
+          python "$RUNNER_TEMP/stemedplus-theme/apply.py" .
+      - name: Check the shared talks and series
+        run: python -m stemed_talks --validate
+      - name: Run tests
+        run: python -m unittest discover -s tests -t . -v
+
+  build:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:      # one build at a time; a new one waits for the running one
+      group: build
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+      - name: Refresh shared disciplines from stemedplus-theme
+        run: python -m stemed_talks.stemedplus_disciplines --refresh
+      - name: Refresh the shared STEMEd+ look
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/stemedplus/stemedplus-theme.git "$RUNNER_TEMP/stemedplus-theme"
+          python "$RUNNER_TEMP/stemedplus-theme/apply.py" .
+      - name: Check the shared talks and series
+        run: python -m stemed_talks --validate
+      - name: Run tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Build the site
+        timeout-minutes: 20
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # optional: whole playlists instead of the newest 15 videos
+        run: python -m stemed_talks --out output --previous "${{ steps.pages.outputs.base_url }}"
+      - name: Write the sitemap for search engines
+        run: |
+          if [ -f "$RUNNER_TEMP/stemedplus-theme/sitemap.py" ]; then
+            python "$RUNNER_TEMP/stemedplus-theme/sitemap.py" output https://stemedplus.github.io/stemed-talks/
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: output
+
+  publish:
+    # Publishing is its own job, after the build, as GitHub recommends for Pages. If it ever
+    # fails, "Re-run failed jobs" publishes the same build again without uploading it twice.
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

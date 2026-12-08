@@ -1,0 +1,25 @@
+name: Suggest a series
+description: A seminar or webinar series in STEM+ education, ongoing or archived.
+title: "Series: "
+labels: [series]
+body:
+  - type: markdown
+    attributes:
+      value: We follow series through the calendar feed or YouTube channel they publish, so new talks appear by themselves. We do not scrape; if there is no feed, we will ask the organizers.
+  - type: input
+    id: name
+    attributes: {label: Series name}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes: {label: Series page}
+    validations: {required: true}
+  - type: input
+    id: feed
+    attributes: {label: Calendar feed (.ics) or "subscribe" link, if there is one}
+  - type: input
+    id: youtube
+    attributes: {label: YouTube channel or playlist of recordings, if there is one}
+  - type: input
+    id: contact
+    attributes: {label: Organizer contact (optional), description: So we can ask for a feed or invite them to add talks to the STEMEd+ Library.}

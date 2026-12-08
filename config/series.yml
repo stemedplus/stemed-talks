@@ -1,0 +1,61 @@
+# Talk series STEMEd+ Talks follows. Each series has:
+#   id, name, host, url (the series' own page), kind (seminar, webinar, colloquium, defense), about,
+#   registration: required | open | varies   (how people usually join; talks can say otherwise)
+#   disciplines: optional STEMEd+ fields to add to every talk in the series (talks are also tagged from their text)
+#   feeds:   calendar (iCalendar) feeds the series publishes for subscribers
+#              style: researchseminars (researchseminars.org exports) or plain (SUMMARY is the title)
+#              timezone: for feeds whose times carry no zone
+#   youtube: {playlist: ID} or {channel: ID}, optional match: a pattern a video title must contain
+#   status:  a note for maintainers, e.g. "asked for a feed on 2026-12-08"
+# A series with no feed or YouTube is still listed, with a link, and its talks come from talks/*.yml.
+# We do not scrape: we use feeds a series publishes, or ask permission.
+
+series:
+  - id: dber-all
+    name: STEM DBER Alliance (DBER-ALL) Webinar Series
+    host: STEM DBER Alliance
+    url: https://sites.google.com/view/stemdberalliance
+    kind: webinar
+    registration: required
+    about: Monthly cross-disciplinary webinars on discipline-based education research in the STEM fields.
+    status: No public feed yet. Ask the organizers for their calendar and recordings, and invite them to add talks to the STEMEd+ Library.
+
+  - id: esme
+    name: Online Seminar on Undergraduate Mathematics Education
+    host: MIT (researchseminars.org)
+    url: https://researchseminars.org/seminar/ESME
+    kind: seminar
+    registration: varies
+    disciplines: [Mathematics]
+    about: Talks on research and practice in undergraduate mathematics teaching.
+    feeds:
+      - {url: "https://researchseminars.org/seminar/ESME/ics", style: researchseminars}
+
+  - id: rpf-computing-ed
+    name: Raspberry Pi Foundation Computing Education Research Seminars
+    host: Raspberry Pi Foundation
+    url: https://www.raspberrypi.org/research-impact/research/seminars
+    kind: seminar
+    registration: required
+    disciplines: [Computer Science]
+    about: Free online seminars on computing education research since 2020, with recordings and slides of past talks.
+    status: No feed found yet (the talks.cam list is empty). Ask for a calendar feed and the YouTube playlist of recordings.
+
+  - id: bio-leaps-bers
+    name: Biology Education Research Webinar Series
+    host: Broaden SABER BIO-LEAPS (RISE Center, Arizona State University)
+    url: https://risecenter.asu.edu/rise-seminars
+    kind: webinar
+    registration: required
+    disciplines: [Biology]
+    about: Research talks on making undergraduate science education more inclusive.
+    status: No feed yet. Ask for one.
+
+  - id: unl-dber
+    name: UNL Discipline-Based Education Research Group Speaker Series
+    host: University of Nebraska-Lincoln
+    url: https://digitalcommons.unl.edu/dberspeakers/
+    kind: seminar
+    registration: open
+    about: Speaker series archive with slides and handouts, kept in UNL's Digital Commons.
+    status: Archive only. Its records could also be linked from the STEMEd+ Library.
