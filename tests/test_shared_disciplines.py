@@ -14,7 +14,11 @@ LABELS = [
 
 class SharedDisciplineTests(unittest.TestCase):
     def test_stored_copy_is_valid_and_in_order(self):
-        self.assertEqual([label for label, _ in shared.rules()], LABELS)
+        # The list grows (stemedplus-theme adds disciplines, and every build refreshes this copy), so check that it is
+        # in label order and still has every discipline listed here, not that it is exactly this list.
+        labels = [label for label, _ in shared.rules()]
+        self.assertEqual(labels, sorted(labels, key=str.lower))
+        self.assertEqual([x for x in LABELS if x not in labels], [])
 
     def test_new_v7_disciplines(self):
         rules = dict(shared.rules())
