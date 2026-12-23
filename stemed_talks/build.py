@@ -35,6 +35,13 @@ KIND_ALIASES = {"defense": "graduate defense", "defence": "graduate defense", "g
                 "thesis defense": "graduate defense", "dissertation defense": "graduate defense"}
 
 
+
+def _is_commons(url: str) -> bool:
+    """A Knowledge Commons profile: its host is hcommons.org or a subdomain (not just containing the name)."""
+    from urllib.parse import urlparse
+    host = (urlparse(url).hostname or "").lower()
+    return host == "hcommons.org" or host.endswith(".hcommons.org")
+
 def kind_of(value):
     """A talk type as the board writes it: lower case, any of its other spellings mapped to the one in KINDS."""
     k = " ".join(str(value or "").lower().split())
@@ -176,7 +183,7 @@ def finish(t: dict, s: Optional[dict], now: dt.datetime, first_seen: Dict[str, s
         if not prof:
             prof = members.get(sources.name_key(sp["name"]), "")
         sp["profile"] = prof
-        sp["member"] = bool(prof and "hcommons.org" in prof)
+        sp["member"] = bool(prof and _is_commons(prof))
         speakers.append(sp)
     text = " ".join([t["title"], t.get("summary", ""), " ".join(sp.get("talk", "") for sp in speakers)])
     disciplines = list(dict.fromkeys((s.get("disciplines") or []) + t.pop("extra_disciplines", []) +

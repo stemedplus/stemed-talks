@@ -23,7 +23,8 @@ def _unfold(text: str) -> List[str]:
 
 def _split(line: str) -> Tuple[str, Dict[str, str], str]:
     """'DTSTART;TZID=America/New_York:20260101T100000' -> ('DTSTART', {'TZID': ...}, '20260101T100000')."""
-    m = re.match(r'([^:;]+)((?:;[^:;=]+=(?:"[^"]*"|[^:;]*))*):(.*)', line)
+    # A value is quoted or unquoted, never both, so the pattern can't backtrack badly (CodeQL: inefficient regex)
+    m = re.match(r'([^:;]+)((?:;[^:;=]+=(?:"[^"]*"|[^:;"]*))*):(.*)', line)
     if not m:
         return "", {}, ""
     params = dict((k.upper(), v.strip('"')) for k, v in re.findall(r';([^=;]+)=("[^"]*"|[^;]*)', m.group(2)))
